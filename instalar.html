@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sonora" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Instalar Sonora en iPhone</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1b1b1b;
+      --elevated: #262626;
+      --primary: #1db954;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #173a27 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 16px) + 24px) 20px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .http-warning {
+      display: none;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #fef3c7;
+    }
+    .http-warning strong {
+      color: #fcd34d;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #000;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 20px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.3);
+    }
+    .cta-btn:active { transform: scale(0.98); opacity: 0.9; }
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 18px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .card.recommended {
+      border-color: rgba(29, 185, 84, 0.45);
+      background: linear-gradient(180deg, rgba(29, 185, 84, 0.12) 0%, var(--surface) 100%);
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(29, 185, 84, 0.2);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(29, 185, 84, 0.18);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step p {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e4e4e4;
+    }
+    .step strong { color: #fff; }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .status {
+      font-size: 13px;
+      color: var(--primary);
+      text-align: center;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img src="./icon-180.png" alt="Sonora" class="app-icon" />
+      <h1>Sonora para iPhone</h1>
+      <p class="subtitle">
+        Instala tu reproductor de música local estilo Spotify en la pantalla de inicio de tu iPhone para escucharlo sin servidor y sin internet.
+      </p>
+    </section>
+
+    <div id="httpWarning" class="http-warning" role="alert">
+      <strong>⚠️ Estás en un servidor local HTTP</strong>
+      iOS bloquea el guardado offline (Service Worker) en enlaces <code>http://</code>. Si instalas desde aquí y apagas tu PC, la app quedará en blanco. Sube la carpeta <strong>sonora-web/</strong> a Netlify, Cloudflare Pages o GitHub Pages (HTTPS) y abre este mismo instalador desde el enlace <code>https://</code>.
+    </div>
+
+    <a href="./" class="cta-btn">Abrir reproductor ahora</a>
+
+    <section class="card recommended">
+      <span class="badge">Método 1 • Recomendado en iOS 17/18+</span>
+      <h2>Añadir a pantalla de inicio desde Safari (100% sin servidor ni internet)</h2>
+      <div class="step">
+        <div class="num">1</div>
+        <p>Toca <strong>Abrir reproductor ahora</strong> en <strong>Safari</strong> (desde tu enlace <strong>https://</strong>) y verifica que aparezca la etiqueta verde <strong>● Offline listo • Sin servidor</strong>.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p>Toca el botón <strong>Compartir (⬆️)</strong> en la barra inferior de Safari y elige <strong>"Añadir a pantalla de inicio"</strong>.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <p>Abre <strong>Sonora</strong> desde el nuevo ícono una vez con internet e importa tus canciones. Después funcionará <strong>sin PC, sin servidor y hasta en Modo Avión</strong>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Método 2 (Opcional) — Perfil descargado (.mobileconfig)</h2>
+      <div class="step">
+        <div class="num">1</div>
+        <p>Toca el botón inferior en <strong>Safari</strong> y pulsa <strong>Permitir</strong> para descargar el perfil apuntando a esta dirección.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p>Abre <strong>Ajustes → Perfil descargado</strong> (o <em>General → VPN y gestión de dispositivos</em>) → <strong>Instalar</strong>.</p>
+      </div>
+      <button id="downloadProfileBtn" class="secondary-btn" type="button">
+        ⬇ Descargar Perfil (.mobileconfig)
+      </button>
+      <div id="statusMsg" class="status"></div>
+    </section>
+
+    <p class="note">
+      <strong>Consejo:</strong> Si antes instalaste un perfil antiguo que apuntaba a tu PC (enlace <code>http://</code> local), bórralo en <strong>Ajustes → General → VPN y gestión de dispositivos</strong> para no confundirlo con el nuevo ícono sin servidor.
+    </p>
+  </main>
+
+  <script>
+    if (!window.isSecureContext) {
+      document.getElementById('httpWarning').style.display = 'block';
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function foldBase64(b64) {
+      return b64.replace(/.{1,76}/g, '$&\n').trim();
+    }
+
+    function buildMobileConfigXml(targetUrl, iconBase64) {
+      const safeUrl = escapeXml(targetUrl);
+      const iconBlock = iconBase64
+        ? `      <key>Icon</key>\n      <data>\n${foldBase64(iconBase64)}\n      </data>\n`
+        : '';
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key>
+      <true/>
+${iconBlock}      <key>IgnoreManifestScope</key>
+      <true/>
+      <key>IsRemovable</key>
+      <true/>
+      <key>Label</key>
+      <string>Sonora</string>
+      <key>PayloadDescription</key>
+      <string>Instala Sonora, reproductor de música local estilo Spotify en tu iPhone.</string>
+      <key>PayloadDisplayName</key>
+      <string>Sonora Música</string>
+      <key>PayloadIdentifier</key>
+      <string>com.sonora.musicplayer.webclip</string>
+      <key>PayloadType</key>
+      <string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key>
+      <string>A4D9B7E1-2C8F-4B10-9F52-8812A3E901C4</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>Precomposed</key>
+      <true/>
+      <key>URL</key>
+      <string>${safeUrl}</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>Perfil de instalación de Sonora (Reproductor de Música estilo Spotify) para iPhone. No requiere Apple Developer.</string>
+  <key>PayloadDisplayName</key>
+  <string>Sonora — Reproductor de Música</string>
+  <key>PayloadIdentifier</key>
+  <string>com.sonora.musicplayer.profile</string>
+  <key>PayloadOrganization</key>
+  <string>Sonora</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>F7C1E3A2-6B4D-4918-8E31-5D9C04B2A71E</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>`;
+    }
+
+    async function fetchIconBase64() {
+      try {
+        const res = await fetch('./icon-180.png');
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(binary);
+      } catch {
+        return '';
+      }
+    }
+
+    const btn = document.getElementById('downloadProfileBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    btn.addEventListener('click', async () => {
+      statusMsg.textContent = 'Preparando perfil para tu iPhone...';
+      // Only use server-served profile when explicitly marked as dynamic by the local server
+      try {
+        const head = await fetch('./Sonora-iPhone.mobileconfig', { method: 'HEAD', cache: 'no-store' });
+        const ct = head.headers.get('content-type') || '';
+        const isDynamic = head.headers.get('x-sonora-dynamic-profile') === '1';
+        if (head.ok && isDynamic && ct.includes('apple-aspen-config')) {
+          statusMsg.textContent = 'Descargando perfil... Toca "Permitir" y ve a Ajustes.';
+          window.location.href = './Sonora-iPhone.mobileconfig';
+          return;
+        }
+      } catch {
+        // Fall through to client-side dynamic generator
+      }
+
+      const targetUrl = new URL('./', window.location.href).href;
+      const iconB64 = await fetchIconBase64();
+      const xml = buildMobileConfigXml(targetUrl, iconB64);
+      const blob = new Blob([xml], { type: 'application/x-apple-aspen-config' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Sonora-iPhone.mobileconfig';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      statusMsg.textContent = 'Perfil generado para ' + targetUrl + '. Abre Ajustes → Perfil descargado.';
+    });
+  </script>
+</body>
+</html>

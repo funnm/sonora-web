@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sonora" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    html, body {
+      background: #121212;
+      color: #ffffff;
+      margin: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+    .boot-screen {
+      min-height: 70dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      color: #b3b3b3;
+    }
+    .boot-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #1db954;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .boot-title {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .boot-sub {
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 300px;
+    }
+    .boot-retry-btn {
+      margin-top: 6px;
+      background: #1db954;
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Sonora — Tu Música</title>
+</head>
+<body>
+  <div class="app-shell">
+    <main id="mainScroll" class="main-scroll">
+      <div class="boot-screen" id="bootScreen">
+        <div class="boot-logo">♫</div>
+        <div class="boot-title">Cargando Sonora...</div>
+        <div class="boot-sub">Preparando tu biblioteca local</div>
+      </div>
+    </main>
+
+    <!-- Floating Mini-Player + Spotify Bottom Tabs -->
+    <div class="bottom-dock">
+      <div id="miniPlayerMount"></div>
+      <nav class="tab-bar" aria-label="Navegación principal">
+        <button class="tab-btn active" data-tab="home" type="button">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3.2 3 10.4V21h6.2v-6.2h5.6V21H21V10.4L12 3.2z"/>
+          </svg>
+          <span>Inicio</span>
+        </button>
+        <button class="tab-btn" data-tab="search" type="button">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="m20.5 20.5-4.35-4.35"/>
+          </svg>
+          <span>Buscar</span>
+        </button>
+        <button class="tab-btn" data-tab="library" type="button">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5v14M9 5v14M14 5l6 14"/>
+          </svg>
+          <span>Tu Biblioteca</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Hidden native file input for iPhone Files/Downloads -->
+    <input
+      id="fileInput"
+      type="file"
+      accept="audio/*,.mp3,.m4a,.wav,.flac,.aac,.ogg,.opus"
+      multiple
+      class="hidden"
+    />
+
+    <!-- Native HTML5 Audio element (never routed through AudioContext so iOS plays while locked) -->
+    <audio id="audioEl" playsinline preload="metadata"></audio>
+  </div>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <section id="nowPlayingSheet" class="now-playing" aria-hidden="true"></section>
+
+  <!-- Generic Bottom Sheet / Modal Container -->
+  <div id="modalBackdrop" class="modal-backdrop"></div>
+
+  <!-- Feedback Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      window.__sonoraBooted = false;
+      function showBootFallback(reason) {
+        if (window.__sonoraBooted) return;
+        var host = document.getElementById('mainScroll');
+        if (!host) return;
+        host.innerHTML =
+          '<div class="boot-screen">' +
+          '<div class="boot-logo">!</div>' +
+          '<div class="boot-title">No se pudo iniciar Sonora</div>' +
+          '<div class="boot-sub">' +
+          (reason || 'Si abriste la app desde un servidor local HTTP y lo apagaste, iPhone necesita abrirla desde HTTPS una vez para guardarla offline.') +
+          '</div>' +
+          '<button class="boot-retry-btn" type="button" onclick="location.reload()">Reintentar</button>' +
+          '</div>';
+      }
+      window.addEventListener('error', function () {
+        if (!window.__sonoraBooted) {
+          showBootFallback('Ocurrió un error al cargar los archivos de la app. Verifica tu conexión o recarga.');
+        }
+      });
+      setTimeout(function () {
+        if (!window.__sonoraBooted) {
+          showBootFallback();
+        }
+      }, 4000);
+    })();
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
